@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Moment catcher</title>
+<meta name="description" content="Catch small work moments by typing or speaking, so you always have real stories for your posts and interviews. Private: everything stays in your own browser.">
+<meta name="claude:search" content="A free notebook for catching small work moments by typing or speaking, so there are real stories ready for posts and interviews. Each moment is tagged and kept privately in the visitor's own browser, with copy and download buttons. Soft lavender striped canvas, white glowing cards and a bold headline with one italic serif word. Also known as a story bank, work journal or idea capture.">
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Italic.ttf) format("truetype");font-style:italic;font-display:swap}
+:root{color-scheme:light dark;--sans:"Inter",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+--canvas:light-dark(#DCE0FD,#15162B);--stripe:light-dark(rgba(255,255,255,.28),rgba(255,255,255,.03));
+--card:light-dark(#FFFFFF,#1E2040);--muted-bg:light-dark(#E8EAFD,#2A2D55);--border:light-dark(#D3D7FA,#363A6B);
+--ink:light-dark(#19181B,#F1F1FB);--muted:light-dark(#55587A,#B0B3D6);--indigo:light-dark(#4F5FF0,#8F99F7);--indigo-hover:light-dark(#4352DE,#A3ACF7);--on-indigo:light-dark(#fff,#15162B);
+--gold:light-dark(#805E3D,#D6BE9F);--danger:light-dark(#B23A2B,#F29C8B);--danger-bg:light-dark(#FBE0DA,#4C211A);
+--glow:light-dark(0 16px 48px rgba(79,95,240,.28),0 16px 48px rgba(0,0,0,.45));
+--d1:#4F5FF0;--d2:#7A86F4;--d4:#C6CCFA;--success:light-dark(#17693A,#7DD69C);--r-sm:6px;--r-md:10px;--r-xl:32px;--r-pill:999px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;background:var(--canvas) repeating-linear-gradient(90deg,transparent 0 96px,var(--stripe) 96px 150px)}
+main{max-width:760px;margin:0 auto;padding:40px 16px 48px;display:grid;gap:28px}
+.card{background:var(--card);border-radius:var(--r-xl);box-shadow:var(--glow);padding:28px}
+h2{margin:0 0 6px;font:700 26px/1.15 var(--sans);letter-spacing:-.02em}
+.sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+button{font:inherit;cursor:pointer;min-height:48px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+header{text-align:center}
+h1{margin:0;font:700 clamp(40px,10vw,56px)/1.05 var(--sans);letter-spacing:-.03em}
+h1 em{font:italic 400 clamp(46px,11.5vw,64px)/1 var(--serif);letter-spacing:0;color:var(--gold)}
+.lbl{display:inline-block;margin-top:10px;padding:4px 18px 6px;background:var(--indigo);color:var(--on-indigo);font:700 clamp(20px,5vw,26px)/1.1 var(--sans);letter-spacing:-.02em;border-radius:var(--r-sm);box-shadow:0 8px 20px rgba(67,82,222,.35)}
+.lbl b{font-variant-numeric:tabular-nums}
+.intro{max-width:520px;margin:16px auto 0;color:var(--muted);font-size:15px}
+</style>
+<header>
+<h1>Moment <em>catcher</em></h1>
+<div class="lbl"><b id="count">0</b> <span id="unit">moments</span> saved</div>
+<p class="intro">Good stories for posts and interviews come from small moments you forget by Friday. Catch them in ten seconds, by typing or speaking.</p>
+</header>
+
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tags button{min-height:40px;padding:0 16px;border-radius:var(--r-pill);border:0;background:var(--muted-bg);color:var(--muted);font:700 14px/1 var(--sans)}
+.tags button[aria-pressed=true]{background:var(--indigo);color:var(--on-indigo)}
+textarea{width:100%;min-height:150px;font:400 16px/1.5 var(--sans);padding:14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus{outline:0;border-color:var(--indigo);box-shadow:0 0 0 3px var(--muted-bg)}
+textarea::placeholder{color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pair.solo{grid-template-columns:1fr}
+.mic{border-radius:var(--r-pill);border:2px solid var(--indigo);background:var(--card);color:var(--indigo);font-weight:700}
+.mic.on{background:var(--muted-bg)}
+.go{border-radius:var(--r-pill);border:0;background:var(--indigo);color:var(--on-indigo);font-weight:700}
+.go:hover:not(:disabled){background:var(--indigo-hover)}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:10px}
+</style>
+<section class="card">
+<h2>Catch a moment</h2>
+<p class="sub">One line is enough. Who, where, what was said.</p>
+<div class="tags" id="tags"></div>
+<textarea id="txt" maxlength="5000" aria-label="Moment" placeholder="Steering meeting. Someone said the rollout is 'just IT's problem'…"></textarea>
+<div class="pair solo" id="capRow"><button class="mic" id="mic" hidden>Speak</button><button class="go" id="save" disabled>Save moment</button></div>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.top h2{margin:0}
+.acts{display:flex;gap:8px}
+.acts button{min-height:40px;padding:0 14px;border-radius:var(--r-pill);border:0;background:var(--muted-bg);color:var(--indigo);font:700 14px/1 var(--sans)}
+.acts button:disabled{opacity:.45;cursor:not-allowed}
+ul{list-style:none;margin:0;padding:0}
+li.m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-top:1px solid var(--border)}
+li.m:first-child{border-top:0}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.meta i{width:10px;height:10px;border-radius:50%;flex:none}
+.meta b{font-weight:700;color:var(--ink)}
+.t{grid-column:1/-1;white-space:pre-wrap;overflow-wrap:anywhere}
+li.m button{border:0;background:none;color:var(--muted);font-size:13px;min-height:32px;padding:0 6px;border-radius:var(--r-sm)}
+li.m button[data-sure]{background:var(--danger-bg);color:var(--danger);padding:0 10px}
+.empty{color:var(--muted);background:var(--muted-bg);border-radius:var(--r-md);padding:16px}
+</style>
+<section class="card">
+<div class="top"><h2>Your moments</h2><div class="acts"><button id="copy" disabled>Copy all</button><button id="dl" disabled>Download</button></div></div>
+<ul id="list"><li class="empty">Nothing yet. Your first moment shows up here.</li></ul>
+</section>
+
+<style>
+.note{font-size:12px;line-height:1.6;color:var(--muted);text-align:center;max-width:560px;margin:0 auto}
+.note a{color:var(--indigo)}
+</style>
+<p class="note">Private by design: your moments stay in this browser on this device. This page sends nothing anywhere and has no account. Clearing your browser data deletes them, so download a copy now and then.<br>The Speak button uses your browser’s own speech service (in Chrome, Google turns the audio into text) and works in Chrome and Edge. On an iPhone or in Safari, use your keyboard’s mic button instead.<br>Built by Wanderess Priyanka, an IT PM who builds her own AI tools.</p>
+
+<script>
+{
+const KEY='moment-catcher-v1';
+const TAGS=['Meeting','Win','Mistake','Feedback','Idea','Other'];
+const DOT={Meeting:'var(--d1)',Win:'var(--success)',Mistake:'var(--danger)',Feedback:'var(--d2)',Idea:'var(--gold)',Other:'var(--d4)'};
+const $=s=>document.querySelector(s);
+const txt=$('#txt'),save=$('#save'),mic=$('#mic'),stat=$('#status'),list=$('#list');
+let tag='Meeting',items=[],store=true;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(v)?v.filter(i=>i&&typeof i.text==='string'):[]}catch(e){store=false;items=[]}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(items));return true}catch(e){store=false;return false}};
+const local=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const PH={"Meeting": "Steering meeting. Someone said the rollout is 'just IT's problem'…", "Win": "Go-live went through on the first try. What made the difference was…", "Mistake": "I promised a date before checking with the team. It cost us…", "Feedback": "My manager said my updates were too long. What she actually meant was…", "Idea": "What if the weekly status report wrote itself from the tickets?", "Other": "Anything worth remembering. Who, where, what was said."};
+const drawTags=()=>{txt.placeholder=PH[tag]||'';$('#tags').innerHTML=TAGS.map(t=>`<button type="button" aria-pressed="${t===tag}" data-t="${t}">${t}</button>`).join('')};
+const upd=()=>{save.disabled=!txt.value.trim()};
+const render=()=>{
+  $('#count').textContent=items.length;$('#unit').textContent=items.length===1?'moment':'moments';
+  $('#copy').disabled=$('#dl').disabled=!items.length;
+  if(!items.length){list.innerHTML='<li class="empty">Nothing yet. Your first moment shows up here.</li>';return}
+  list.innerHTML=items.map(i=>`<li class="m"><div class="meta"><i style="background:${DOT[i.tag]||'var(--d4)'}"></i><b>${esc(i.tag)}</b><span>${esc(i.created)}</span></div><button type="button" data-del="${esc(i.id)}">Delete</button><div class="t">${esc(i.text)}</div></li>`).join('');
+};
+const asText=()=>items.map(i=>`[${i.created}] ${i.tag}\n${i.text}`).join('\n\n');
+
+drawTags();load();render();
+if(!store)stat.textContent='This browser blocks saving (private mode?). Moments will disappear when you close the tab.';
+$('#tags').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tag=b.dataset.t;drawTags()}});
+txt.addEventListener('input',upd);
+save.addEventListener('click',()=>{
+  const text=txt.value.trim();if(!text)return;
+  items.unshift({id:'m'+Date.now(),text,tag,created:local()});
+  const ok=persist();render();txt.value='';upd();
+  stat.textContent=ok?'Saved on this device.':'Shown below, but this browser won’t keep it after you close the tab.';
+});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.sure){items=items.filter(i=>i.id!==b.dataset.del);persist();render()}
+  else{b.dataset.sure='1';b.textContent='Tap again to delete'}});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(asText());stat.textContent='Copied all moments.'}catch(e){stat.textContent='Copy was blocked here. Use Download instead.'}});
+$('#dl').addEventListener('click',()=>{
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([asText()],{type:'text/plain'}));a.download='moments.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+  catch(e){stat.textContent='Download was blocked here. Use Copy all instead.'}
+});
+
+/* Speech: browser's own speech recognition (Chrome/Edge). */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  let rec=null,on=false,base='';
+  mic.hidden=false;$('#capRow').classList.remove('solo');
+  const set=v=>{on=v;mic.classList.toggle('on',v);mic.textContent=v?'Stop':'Speak'};
+  mic.addEventListener('click',()=>{
+    if(on){rec&&rec.stop();return}
+    try{
+      rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;
+      base=txt.value.trim();
+      rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}
+        if(fin)base=(base+' '+fin).trim();txt.value=(base+' '+part).trim();upd()};
+      rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){mic.hidden=true;$('#capRow').classList.add('solo')}stat.textContent='Mic not available here. Use your keyboard’s mic instead.'};
+      rec.onend=()=>set(false);
+      rec.start();set(true);
+    }catch(e){mic.hidden=true;$('#capRow').classList.add('solo')}
+  });
+}
+}
+</script>
+</main></body></html>
