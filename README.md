@@ -17,7 +17,7 @@ Open the live page (GitHub Pages link) and start typing. No sign-up, no install.
 
 ## How it's built
 
-One HTML file with plain JavaScript, no framework and no build step. Fonts (Inter and Instrument Serif, SIL OFL 1.1) are self-hosted in `fonts/`.
+One HTML file with plain JavaScript, no framework and no build step. Fonts (Inter and Instrument Serif, SIL OFL 1.1) are self-hosted.
 
 ## Run it yourself
 
