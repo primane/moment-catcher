@@ -22,3 +22,9 @@ One HTML file with plain JavaScript, no framework and no build step. Fonts (Inte
 ## Run it yourself
 
 Download the folder and open `index.html`, or fork the repo and turn on GitHub Pages (Settings → Pages → deploy from the `main` branch).
+
+## License
+
+Copyright 2026 Priyanka Mane. Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Selling it or using it commercially needs my written permission.
+
+Third-party material, such as fonts, libraries and photos, keeps its own licence.
